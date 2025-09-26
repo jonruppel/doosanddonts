@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Doos and Don'ts - AI Hairstyle Editor</title>
+    <meta name="description" content="Discover your perfect hairstyle with Doos and Don'ts. AI-powered realistic hairstyle transformations that match your natural lighting and face shape." />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://doosanddonts.oneover.com/" />
+    <meta property="og:title" content="Doos and Don'ts - AI Hairstyle Editor" />
+    <meta property="og:description" content="Discover your perfect hairstyle with Doos and Don'ts. AI-powered realistic hairstyle transformations that match your natural lighting and face shape." />
+    <meta property="og:image" content="https://doosanddonts.oneover.com/assets/images/doosanddonts-social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Doos and Don'ts - AI Hairstyle Editor" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://doosanddonts.oneover.com/" />
+    <meta property="twitter:title" content="Doos and Don'ts - AI Hairstyle Editor" />
+    <meta property="twitter:description" content="Discover your perfect hairstyle with Doos and Don'ts. AI-powered realistic hairstyle transformations that match your natural lighting and face shape." />
+    <meta property="twitter:image" content="https://doosanddonts.oneover.com/assets/images/doosanddonts-social.jpg" />
+    <meta property="twitter:image:alt" content="Doos and Don'ts - AI Hairstyle Editor" />
+    
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script defer src="./assets/js/app.js"></script>
+  </head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQWMLLWY3C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-JQWMLLWY3C');
+  </script>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="site-logo" aria-label="Doos and Don'ts">
+          <img src="./assets/images/logo.png" alt="Doos and Don'ts" />
+        </div>
+        <p class="tagline">Transform your look with realistic AI-powered hairstyle changes that match your natural lighting.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="workspaceSection" class="workspace-section">
+        <input id="fileInput" type="file" accept="image/*" />
+        <input id="referenceInput" type="file" accept="image/*" />
+        
+        <!-- Upload message (shown when no image loaded) -->
+        <div id="uploadMessage" class="upload-message">
+          <div class="upload-content">
+            <div class="drop-icon">💇‍♀️💇‍♂️✂️👩‍🎤👨‍🎤</div>
+            <div>
+              <p><strong>Upload a photo of yourself</strong> to get started.</p>
+              <button id="browseBtn" class="btn">Browse</button>
+              <p class="hint">Drag & drop or browse • JPEG or PNG, up to ~20 MB.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canvas area (shown when image loaded) -->
+        <div id="canvasArea" class="canvas-area hidden">
+          <div class="canvas-toolbar">
+            <div class="toolbar-instructions">
+              <small>Photo loaded! Choose your hairstyle transformation method below.</small>
+            </div>
+            <div class="controls">
+              <button id="uploadNewBtn" class="btn btn-icon" title="Upload new image" aria-label="Upload new image">
+                <i class="bx bx-folder-open" aria-hidden="true"></i>
+              </button>
+              <button id="undoBtn" class="btn btn-icon" title="Undo" aria-label="Undo" disabled>
+                <i class="bx bx-undo" aria-hidden="true"></i>
+              </button>
+              <button id="redoBtn" class="btn btn-icon" title="Redo" aria-label="Redo" disabled>
+                <i class="bx bx-redo" aria-hidden="true"></i>
+              </button>
+              <button id="revertBtn" class="btn btn-icon" title="Revert to original" aria-label="Revert to original">
+                <i class="bx bx-reset" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <div class="canvas-stage">
+              <canvas id="imageCanvas" aria-label="Image canvas"></canvas>
+            </div>
+          </div>
+
+        <div id="submitStatus" class="status" aria-live="polite"></div>
+        
+        <!-- Hairstyle Change Options -->
+        <div id="hairstyleOptions" class="hairstyle-options">
+          <div class="option-tabs">
+            <button id="textPromptTab" class="tab-btn active" data-tab="text">Text Prompt</button>
+            <button id="referenceImageTab" class="tab-btn" data-tab="reference">Reference Image</button>
+          </div>
+          
+          <!-- Text Prompt Option -->
+          <div id="textPromptPanel" class="option-panel active">
+            <label for="hairstylePromptInput" class="hairstyle-prompt-label">Describe the new hairstyle</label>
+            <input id="hairstylePromptInput" type="text" placeholder="e.g., long blonde curls, short pixie cut, braided updo, man bun" class="hairstyle-prompt-input" />
+            <small class="hairstyle-prompt-hint">Describe the hairstyle you want to see. The AI will create a realistic result with natural lighting and shadows that match your photo.</small>
+          </div>
+          
+          <!-- Reference Image Option -->
+          <div id="referenceImagePanel" class="option-panel">
+            <div class="reference-upload">
+              <div class="reference-upload-buttons">
+                <button id="uploadReferenceBtn" class="btn btn-secondary">
+                  <i class="bx bx-image-add" aria-hidden="true"></i>
+                  <span style="margin-left:8px">Upload Image</span>
+                </button>
+                <button id="pasteReferenceBtn" class="btn btn-secondary">
+                  <i class="bx bx-paste" aria-hidden="true"></i>
+                  <span style="margin-left:8px">Paste from Clipboard</span>
+                </button>
+              </div>
+              <small class="reference-hint">Upload an image of the hairstyle you want to copy. The AI will create a realistic version with lighting that matches your photo.</small>
+            </div>
+            <div id="referencePreview" class="reference-preview hidden">
+              <img id="referenceImg" alt="Reference hairstyle" />
+              <button id="removeReferenceBtn" class="btn btn-icon btn-remove" title="Remove reference image">
+                <i class="bx bx-x" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="action-row">
+          <div class="action-row-left">
+            <button id="submitBtn" class="btn btn-cta">Transform Hair!</button>
+          </div>
+          <div class="action-row-right">
+            <button id="downloadCurrentBtn" class="btn btn-primary" title="Download current image">
+              <i class="bx bx-download" aria-hidden="true"></i>
+              <span style="margin-left:8px">Download</span>
+            </button>
+          </div>
+        </div>
+        </div>
+        
+        <!-- Example showcase (shown when no image loaded) -->
+        <div id="exampleShowcase" class="example-showcase">
+          <div class="example-content">
+            <h3>See what's possible</h3>
+            <div class="example-image-container">
+              <img src="./assets/images/examples.jpg" alt="Before and after examples of hairstyle transformations" class="example-image" />
+            </div>
+            <p class="example-description">Transform your hairstyle with realistic AI-powered precision that matches natural lighting and shadows.</p>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© 2025 Doos and Don'ts</small>
+      </div>
+    </footer>
+
+    <!-- Processing Overlay -->
+    <div id="processingOverlay" class="processing-overlay hidden" aria-hidden="true">
+      <div class="processing-content">
+        <div class="processing-spinner"></div>
+        <div class="processing-text">Processing...</div>
+      </div>
+    </div>
+
+  </body>
+  </html>
